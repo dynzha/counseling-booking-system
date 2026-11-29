@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Counseling System</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #eef6f3, #f6fbf9);
+}
+
+.container {
+  width: 820px;
+  max-width: 95%;
+  height: 360px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+  display: flex;
+  overflow: hidden;
+}
+
+.text-section {
+  flex: 1.2;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-section h1 {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: 650;
+  color: #101828;
+}
+
+.text-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  font-size: 16px;
+  color: #475467;
+  line-height: 1.6;
+}
+
+.text-section li {
+  margin-bottom: 12px;
+  padding-left: 28px;
+  position: relative;
+}
+
+.text-section li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.btn {
+  width: fit-content;
+  padding: 14px 30px;
+  border-radius: 16px;
+  border: 2px solid #a16207;
+  background: transparent;
+  color: #a16207;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: #a16207;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.shapes-container {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at center, #f9fafb, #ffffff);
+}
+
+#orbit-center {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+}
+
+
+.shape img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.shape img {
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+}
+
+@media (max-width: 720px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+  .shapes-container {
+    height: 180px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" role="main">
+  <div class="text-section">
+    <h1>Welcome to Student Counseling</h1>
+    <ul>
+      <li>Feeling overwhelmed? We’re here to listen.</li>
+      <li>Confidential and caring support anytime you need.</li>
+      <li>Take the first step toward clarity and peace of mind.</li>
+    </ul>
+    <a href="studentLogin.jsp" class="btn">Next</a>
+  </div>
+
+  <div class="shapes-container" aria-hidden="true">
+    <div id="orbit-center"></div>
+  </div>
+</div>
+
+<script>
+const cubeImages = [
+  "img/cube1.png",
+  "img/cube2.png",
+  "img/cube3.png",
+  "img/cube4.png",
+  "img/cube5.png",
+  "img/cube6.png",
+  "img/cube7.png"
+];
+
+const orbitCenter = document.getElementById("orbit-center");
+const shapes = [];
+const radii = [40, 55, 70, 85, 100, 115, 130];
+
+cubeImages.forEach((src, i) => {
+  const div = document.createElement("div");
+  div.className = "shape";
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "";
+
+  div.appendChild(img);
+  orbitCenter.appendChild(div);
+
+  shapes.push({
+    element: div,
+    radius: radii[i],
+    speed: 0.4 + i * 0.15
+  });
+});
+
+let startTime = null;
+
+function animate(time) {
+  if (!startTime) startTime = time;
+  const t = (time - startTime) / 1000;
+
+  const cx = orbitCenter.clientWidth / 2;
+  const cy = orbitCenter.clientHeight / 2;
+
+  shapes.forEach((s, i) => {
+    const angle = t * s.speed;
+    const x = cx + s.radius * Math.cos(angle) - 32;
+    const y = cy + s.radius * Math.sin(angle) - 32;
+    s.element.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
